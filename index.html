@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>congratsss with honor kaaa</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        text-align: center;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        background: #ff4d6d;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    #overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: black;
+        display: none;
+        z-index: 999;
+        overflow: hidden;
+    }
+
+    .rocket {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: white;
+        border-radius: 50%;
+        box-shadow: 0 0 10px white, 0 0 20px white;
+    }
+
+    .particle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>CONGRATSSSS WITH HONOR KA JHAYYY</h1>
+    <p>After ng isang taon na paghihirap mo, kahit minsan tinatamad ka HAHAHAH, atleast with honor ka overall dba. Sana pumasa tayo sa battery test frfr, para same parin tayo ng section. Wag kana tatamarin ahh, last sy na next year.</p>
+    <button onclick="startFireworks()">TAP MO TO DALIII</button>
+</div>
+
+<div id="overlay"></div>
+
+<script>
+const overlay = document.getElementById("overlay");
+
+// COLORS IN ORDER
+const colors = ["#ff4d9e", "#00ff88", "#ff3b3b", "#4da6ff", "#ffd84d"];
+let colorIndex = 0;
+
+function startFireworks() {
+    overlay.style.display = "block";
+}
+
+overlay.addEventListener("click", function(e) {
+    launchRocket(e.clientX, window.innerHeight);
+});
+
+function launchRocket(x, startY) {
+    let rocket = document.createElement("div");
+    rocket.classList.add("rocket");
+
+    rocket.style.left = x + "px";
+    rocket.style.top = startY + "px";
+
+    overlay.appendChild(rocket);
+
+    let endY = Math.random() * window.innerHeight / 2 + 50;
+
+    rocket.animate([
+        { transform: "translateY(0)" },
+        { transform: "translateY(-" + (startY - endY) + "px)" }
+    ], {
+        duration: 800,
+        easing: "ease-out"
+    });
+
+    setTimeout(() => {
+        rocket.remove();
+
+        // PICK ONE COLOR FOR THIS FIREWORK
+        let color = colors[colorIndex];
+        colorIndex = (colorIndex + 1) % colors.length;
+
+        explode(x, endY, color);
+    }, 800);
+}
+
+function explode(x, y, color) {
+    for (let i = 0; i < 50; i++) {
+        let p = document.createElement("div");
+        p.classList.add("particle");
+
+        p.style.background = color;
+        p.style.color = color;
+
+        p.style.left = x + "px";
+        p.style.top = y + "px";
+
+        overlay.appendChild(p);
+
+        let angle = Math.random() * 2 * Math.PI;
+        let distance = Math.random() * 180;
+
+        let dx = Math.cos(angle) * distance;
+        let dy = Math.sin(angle) * distance;
+
+        p.animate([
+            { transform: "translate(0,0)", opacity: 1 },
+            { transform: "translate(" + dx + "px," + dy + "px)", opacity: 0 }
+        ], {
+            duration: 1000,
+            easing: "ease-out"
+        });
+
+        setTimeout(() => p.remove(), 1000);
+    }
+}
+</script>
+
+</body>
+</html>
